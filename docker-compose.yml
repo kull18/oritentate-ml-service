@@ -1,0 +1,14 @@
+services:
+  ml-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/workspace
+    environment:
+      - ENV=development
+      - MODEL_PATH=models/kmeans_model.joblib
+    env_file:
+      - .env.example
